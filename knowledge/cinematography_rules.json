@@ -1,0 +1,206 @@
+{
+  "version": "1.0.0",
+  "shot_sizes": {
+    "EWS": {
+      "label_fr": "Très Grand Plan Ensemble (EWS)",
+      "prompt_en": "Extreme wide establishing shot",
+      "recommended_lens": "18mm wide-angle prime lens, deep depth of field",
+      "narrative_role": "Établit l'échelle monumentale du décor et isole ou situe le sujet dans son environnement.",
+      "flow_tip": "Idéal en 'Frames to Video' avec une Start Frame générée au préalable pour verrouiller l'architecture du décor."
+    },
+    "WS": {
+      "label_fr": "Plan Large / Ensemble (WS)",
+      "prompt_en": "Wide full-body shot",
+      "recommended_lens": "24mm prime lens, natural spatial depth",
+      "narrative_role": "Montre le corps entier du personnage et sa relation physique (blocking) avec l'espace.",
+      "flow_tip": "Privilégier une caméra fixe (Locked-off) où le personnage traverse le cadre avec du poids, plutôt qu'un zoom."
+    },
+    "MWS": {
+      "label_fr": "Plan Américain / Mi-Large (MWS)",
+      "prompt_en": "Medium-wide knee-up shot",
+      "recommended_lens": "35mm cinema prime lens",
+      "narrative_role": "Équilibre dynamique entre le langage corporel, les mains/accessoires et le décor.",
+      "flow_tip": "Ajouter un élément flou au premier plan (dirty frame / amorce) pour créer une vraie profondeur 3D."
+    },
+    "MS": {
+      "label_fr": "Plan Moyen / Taille (MS)",
+      "prompt_en": "Medium waist-up shot",
+      "recommended_lens": "35mm or 50mm prime lens, moderate shallow depth of field",
+      "narrative_role": "Plan de dialogue et d'interaction directe à hauteur humaine.",
+      "flow_tip": "Utiliser 'Ingredients to Video' avec @Personnage + @Lieu pour conserver l'identité exacte."
+    },
+    "MCU": {
+      "label_fr": "Plan Rapproché Poitrine (MCU)",
+      "prompt_en": "Medium close-up chest-up shot",
+      "recommended_lens": "50mm or 85mm cinema prime, creamy background separation",
+      "narrative_role": "Capte l'émotion subtile du visage tout en gardant la posture des épaules.",
+      "flow_tip": "Bannir les grands gestes : diriger le regard, la respiration et l'angle de la tête."
+    },
+    "CU": {
+      "label_fr": "Gros Plan Visage/Objet (CU)",
+      "prompt_en": "Intimate close-up shot",
+      "recommended_lens": "85mm portrait cinema prime, shallow depth of field, soft bokeh",
+      "narrative_role": "Focalise toute la tension dramatique sur une micro-expression ou un détail clé.",
+      "flow_tip": "Caméra verrouillée sur trépied ou micro-mouvement respirant à l'épaule ; lumière latérale sculptante."
+    },
+    "ECU": {
+      "label_fr": "Très Gros Plan / Insert Tactile (ECU)",
+      "prompt_en": "Extreme macro close-up insert shot",
+      "recommended_lens": "100mm macro cinema lens, razor-thin focus plane",
+      "narrative_role": "Insert sensoriel (yeux, doigts sur une matière, mécanisme) qui donne le rythme professionnel au montage.",
+      "flow_tip": "Ces plans courts (0.7s à 1.5s) cassent immédiatement l'effet 'vidéo IA'. Générer 4s et garder l'impact précis."
+    },
+    "OTS": {
+      "label_fr": "Plan Amorce / Par-dessus l'épaule (OTS)",
+      "prompt_en": "Over-the-shoulder shot with out-of-focus foreground shoulder framing the subject",
+      "recommended_lens": "50mm anamorphic prime lens",
+      "narrative_role": "Ancre la perspective spatiale entre deux sujets et immerge le spectateur.",
+      "flow_tip": "Générer obligatoirement une Start Frame avec l'amorce d'épaule sombre floue sur un tiers du cadre."
+    },
+    "POV": {
+      "label_fr": "Point de Vue Subjectif (POV)",
+      "prompt_en": "First-person point-of-view shot",
+      "recommended_lens": "24mm wide lens with organic handheld micro-motion",
+      "narrative_role": "Fait vivre l'action directement à travers les yeux du personnage.",
+      "flow_tip": "Inclure parfois les mains/accessoires du personnage en bas du cadre pour incarner le regard."
+    }
+  },
+  "camera_angles": {
+    "eye_level": {
+      "label_fr": "Niveau des yeux (Neutre / Naturaliste)",
+      "prompt_en": "eye-level camera placement"
+    },
+    "low_angle": {
+      "label_fr": "Contre-plongée (Héroïque / Imposant)",
+      "prompt_en": "low-angle camera looking subtly upward from chest/waist height"
+    },
+    "high_angle": {
+      "label_fr": "Plongée (Vulnérabilité / Isolement)",
+      "prompt_en": "high-angle camera looking downward"
+    },
+    "top_down": {
+      "label_fr": "Zénithal / Vue d'oiseau (90° Top-Down)",
+      "prompt_en": "90-degree overhead bird's-eye top-down shot"
+    },
+    "dutch_angle": {
+      "label_fr": "Angle Cassé / Dutch Tilt (Tension)",
+      "prompt_en": "subtle 12-degree Dutch-angle tilted horizon"
+    },
+    "worm_eye": {
+      "label_fr": "Ras du sol (Impact dramatique / Pas)",
+      "prompt_en": "ground-level worm's-eye camera resting inches above the floor"
+    }
+  },
+  "camera_motions": {
+    "static": {
+      "label_fr": "Fixe sur Trépied (Locked-Off)",
+      "flow_camera_control": "Static / None",
+      "prompt_en": "Static locked-off tripod camera with zero camera drift; all motion happens organically inside the frame",
+      "anti_ai_note": "60% des plans de cinéma sont FIXES. Verrouiller la caméra élimine immédiatement le flottement artificiel de l'IA."
+    },
+    "pan_left": {
+      "label_fr": "Panoramique Gauche (Tête fluide)",
+      "flow_camera_control": "Pan Left",
+      "prompt_en": "Smooth fluid-head tripod pan to the left with natural 180-degree shutter motion blur"
+    },
+    "pan_right": {
+      "label_fr": "Panoramique Droite (Tête fluide)",
+      "flow_camera_control": "Pan Right",
+      "prompt_en": "Smooth fluid-head tripod pan to the right with natural 180-degree shutter motion blur"
+    },
+    "tilt_up": {
+      "label_fr": "Bascule Verticale Haut (Tilt Up)",
+      "flow_camera_control": "Tilt Up",
+      "prompt_en": "Controlled vertical fluid-head tilt upward revealing scale"
+    },
+    "tilt_down": {
+      "label_fr": "Bascule Verticale Bas (Tilt Down)",
+      "flow_camera_control": "Tilt Down",
+      "prompt_en": "Controlled vertical fluid-head tilt downward"
+    },
+    "push_in": {
+      "label_fr": "Travelling Avant Physique (Dolly In)",
+      "flow_camera_control": "Dolly In",
+      "prompt_en": "Slow physical dolly push-in on rails with real foreground-to-background parallax (not a digital zoom)"
+    },
+    "pull_out": {
+      "label_fr": "Travelling Arrière Physique (Dolly Out)",
+      "flow_camera_control": "Dolly Out",
+      "prompt_en": "Measured physical dolly pull-back revealing surrounding space with real spatial parallax"
+    },
+    "track_lateral": {
+      "label_fr": "Travelling Latéral Parallèle (Tracking)",
+      "flow_camera_control": "Truck Left / Right",
+      "prompt_en": "Lateral dolly tracking shot moving parallel to the subject, foreground objects sweeping past for parallax depth"
+    },
+    "steadicam_follow": {
+      "label_fr": "Suivi Steadicam (Lead / Follow)",
+      "flow_camera_control": "Dolly / Follow",
+      "prompt_en": "Stabilized Steadicam tracking shot pacing naturally alongside the subject with authentic body weight"
+    },
+    "handheld": {
+      "label_fr": "Caméra Épaule Organique (Handheld)",
+      "flow_camera_control": "Static + Handheld Prompt",
+      "prompt_en": " Cinema shoulder-rig framing with subtle human breathing micro-sway, grounded documentary realism"
+    }
+  },
+  "lighting_profiles": {
+    "low_key": {
+      "label_fr": "Clair-Obscur / Low-Key Contrasté",
+      "prompt_en": "Moody chiaroscuro side-key lighting (6:1 contrast ratio), deep rich shadows, sculpted rim light separating subject from background"
+    },
+    "balanced": {
+      "label_fr": "Cinéma Naturel / Motivated Key",
+      "prompt_en": "Motivated directional cinema key light with soft negative fill on the shadow side, dimensional skin and fabric textures"
+    },
+    "high_key": {
+      "label_fr": "Lumineux Diffus / High-Key",
+      "prompt_en": "Soft wrap-around diffused overhead and window light, clean highlights with preserved roll-off, airy atmospheric depth"
+    },
+    "neon_practicals": {
+      "label_fr": "Sources Pratiques / Nuit Urbaine",
+      "prompt_en": "Practical in-frame tungsten and neon light sources casting dual-tone reflections and volumetric atmospheric haze"
+    },
+    "golden_hour": {
+      "label_fr": "Heure Dorée / Contre-jour Solaire",
+      "prompt_en": "Low-angle warm golden-hour backlight creating natural hair/shoulder rim glow and soft lens flare"
+    }
+  },
+  "banned_ai_buzzwords": [
+    "8k",
+    "4k",
+    "hyperrealistic",
+    "ultra realistic",
+    "masterpiece",
+    "best quality",
+    "award winning",
+    "trending on artstation",
+    "unreal engine",
+    "epic cinematic",
+    "stunning",
+    "breathtaking"
+  ],
+  "anti_ai_walk_replacements": {
+    "generic_walk": "shifts weight deliberately onto the front foot, coat fabric reacting with physical inertia, gaze locked on an off-screen point",
+    "idle_standing": "stands grounded with subtle chest breathing, micro eye-movement, fingers lightly brushing texture",
+    "running": "drives forward with low center of gravity, uneven stride impact, natural 180-degree shutter motion blur on limbs"
+  },
+  "default_style_locks": {
+    "film_35mm_narrative": {
+      "name": "Pellicule 35mm Cinéma Narratif (Kodak Vision3)",
+      "prompt_suffix": "Shot on ARRI Alexa 35 with Cooke Anamorphic/i lenses, Kodak Vision3 500T color science, subtle organic 35mm film grain, natural highlight halation, 180-degree shutter motion blur."
+    },
+    "crisp_commercial": {
+      "name": "Pub Haut de Gamme / Optique Sphérique Nette",
+      "prompt_suffix": "Shot on RED V-Raptor with Master Prime spherical lenses, rich commercial color grade, tactile micro-contrast on materials, true-to-life skin texture, zero digital oversharpening."
+    },
+    "gritty_handheld_drama": {
+      "name": "Drame Réaliste / 16mm Grain Organique",
+      "prompt_suffix": "Shot on Super 16mm Kodak 250D film, vintage Zeiss Super Speed lenses, pronounced organic grain, muted desaturated midtones, raw documentary lighting."
+    },
+    "theatrical_3d_animation": {
+      "name": "Animation 3D Cinéma 2.39:1 (Style Sony / Pixar Moderne)",
+      "prompt_suffix": "Stylized modern theatrical 3D animated feature film aesthetic (high-end Pixar and Sony Pictures Animation CGI quality), subtle painterly brush-stroke surface textures, expressive stylized character proportions, soft cinematic depth of field, realistic volumetric lighting and physically plausible cloth and hair dynamics, 2.39:1 widescreen cinematic composition."
+    }
+  }
+}

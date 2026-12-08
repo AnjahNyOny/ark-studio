@@ -1,0 +1,9 @@
+[project]
+name = "cineflow-studio"
+version = "1.0.0"
+description = "Cinematography analyzer & Google Flow (Veo/Omni) replication studio"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

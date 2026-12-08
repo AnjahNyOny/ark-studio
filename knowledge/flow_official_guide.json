@@ -1,0 +1,167 @@
+{
+  "version": "2026.2",
+  "title_fr": "Manuel Complet Google Flow (Nano Banana 2.1 • Omni 1.2 Flash • Scenebuilder)",
+  "subtitle_fr": "Méthode terrain validée 5/5 sur flow.google.com : Start Frame Nano Banana (0 crédit) + Omni 1.2 Flash 360p 4 s en mode Ingrédients (4 crédits/plan), puis passage en 720p une fois tous les plans validés.",
+  "models_comparison": [
+    {
+      "model": "Nano Banana 2.1",
+      "tab": "Images / Personnages",
+      "best_for": "Générer tes Personnages 360°, Décors vides, Accessoires et toutes tes Start / End Frames avant d'animer.",
+      "cost_tip": "0 crédit sur forfait PRO — mets 16:9 et x1 (ou x2 pour le perso maître) et vérifie toujours le cadrage avant de passer en vidéo !"
+    },
+    {
+      "model": "Omni 1.2 Flash (RECOMMANDÉ)",
+      "tab": "Vidéos → Ingrédients ou Images",
+      "best_for": "Modèle n°1 validé 5/5 : caméra fixe verrouillée au pixel près, respect exact des proportions/portes à gonds, durée 4 s idéale pour nos plans courts.",
+      "cost_tip": "SEULEMENT 4 crédits en 360p • 4 s • x1 (5× moins cher que Veo 3.1 Fast !) — valide TOUS tes plans en 360p d'abord, puis relance uniquement les plans validés en 720p."
+    },
+    {
+      "model": "Veo 3.1 Fast / Lite",
+      "tab": "Vidéos",
+      "best_for": "Alternative 8 s (attention : tend à faire un dolly-in/zoom involontaire et à halluciner le décor sur 8 s).",
+      "cost_tip": "20 crédits / génération (8 s forcées) — moins économique et moins stable qu'Omni 1.2 Flash 4 s."
+    }
+  ],
+  "camera_controls_reference": [
+    { "name": "Static / Locked-Off", "effect": "Caméra 100 % immobile (trépied). Élimine le flottement IA sur les plans fixes." },
+    { "name": "Pan Left / Right", "effect": "Rotation horizontale sur axe fixe pour balayer le décor ou suivre un passage." },
+    { "name": "Tilt Up / Down", "effect": "Bascule verticale (ex. révéler un personnage des bottes jusqu'au visage)." },
+    { "name": "Dolly In / Out", "effect": "Déplacement physique avant/arrière dans l'espace 3D avec vraie parallaxe." },
+    { "name": "Orbit", "effect": "Mouvement circulaire autour du sujet en gardant le regard verrouillé au centre." },
+    { "name": "Zoom In / Out", "effect": "Changement de focale optique sans bouger physiquement la caméra." }
+  ],
+  "stages": [
+    {
+      "step_number": 1,
+      "id": "collection",
+      "flow_tab": "Bibliothèque",
+      "title_fr": "Créer une Collection propre par projet",
+      "goal_fr": "Isoler tous les personnages, images, vidéos et scènes de ton film dans un même dossier Flow pour que le menu @ reste propre.",
+      "actions_fr": [
+        "Dans la barre de gauche de flow.google.com, clique sur '+' à côté de Bibliothèque pour créer une nouvelle Collection (ex. le nom de ta vidéo).",
+        "Règle le format d'image dans la barre du bas (16:9 cinéma ou 9:16 vertical) pour qu'il corresponde au format détecté par CineFlow Studio.",
+        "Garde le multiplicateur sur x2 pour Nano Banana 2.1 (images) afin de choisir la meilleure pose, mais passe toujours sur x1 en vidéo pour ne pas multiplier tes crédits."
+      ],
+      "pitfalls_fr": [
+        "Ne mélange pas plusieurs films de styles différents dans la même Collection : tes assets risquent d'être mélangés dans le sélecteur @."
+      ]
+    },
+    {
+      "step_number": 2,
+      "id": "characters",
+      "flow_tab": "Personnages",
+      "title_fr": "Construire tes Personnages en 360° (Cohérence Visage & Tenue)",
+      "goal_fr": "Verrouiller l'identité visuelle du héros avant tout plan de scène afin qu'il ne change jamais de visage, de coiffure ou de vêtements.",
+      "actions_fr": [
+        "Ouvre l'onglet Personnages -> Nouveau personnage (ou génère l'image de base dans Nano Banana 2.1 puis enregistre-la comme Personnage).",
+        "Image 1 (Base obligatoire) : génère UNE SEULE vue plein-pied (face ou 3/4) sur fond gris neutre uni, lumière studio douce et plate, expression neutre.",
+        "Images 2 & 3 (Vues supplémentaires) : dans Nano Banana 2.1, tape '@' pour appeler ton Personnage #1 et génère (a) un gros plan visage épaules-tête et (b) une vue de dos complète sur le même fond gris neutre.",
+        "Ajoute ces vues dans la fiche du Personnage ('Ajouter des vues supplémentaires') pour que Flow maîtrise ton héros de face, de profil et de dos."
+      ],
+      "pitfalls_fr": [
+        "Jamais de décor complexe ni de lumière colorée (néon bleu/rouge, contre-jour fort) sur la fiche Personnage : sinon cette teinte reste collée au visage dans toutes les scènes.",
+        "Évite de réécrire la tenue ou les yeux du Personnage dans les prompts des scènes une fois lié via '@'."
+      ]
+    },
+    {
+      "step_number": 3,
+      "id": "environments_props",
+      "flow_tab": "Images",
+      "title_fr": "Générer tes Décors vides & Accessoires Maîtres (Nano Banana 2.1)",
+      "goal_fr": "Créer des décors de référence cohérents (sans personnages) et des objets clés réutilisables sur tous les plans d'une même scène.",
+      "actions_fr": [
+        "Sélectionne Nano Banana 2.1 dans la barre du bas ('Que voulez-vous créer ?') en ratio 16:9 (ou 9:16).",
+        "Copie les prompts de l'Étape 0 (Décors & Accessoires) depuis CineFlow Studio : chaque décor est généré VIDE avec exactement le même Style Lock que ton Personnage.",
+        "Enregistre ou renomme clairement tes meilleures images dans ta Collection (ou importe tes propres photos/designs via l'onglet Importations)."
+      ],
+      "pitfalls_fr": [
+        "Ne mélange jamais un Personnage 3D stylisé avec un Décor photo réaliste : garde strictement le même médium en tout premier mot."
+      ]
+    },
+    {
+      "step_number": 4,
+      "id": "keyframes",
+      "flow_tab": "Images",
+      "title_fr": "Générer les Start Frames & End Frames de chaque plan (Nano Banana 2.1 + @)",
+      "goal_fr": "Verrouiller 100 % du cadrage, de l'angle caméra, de la pose et de l'éclairage gratuitement en image avant de dépenser des crédits vidéo.",
+      "actions_fr": [
+        "Dans la barre 'Que voulez-vous créer ?' (mode Images / Nano Banana 2.1), tape '@' manuellement pour ouvrir la fenêtre de sélection et choisis les 1 à 3 assets indiqués sur la carte du plan (ex. Personnage + Décor).",
+        "Clique sur 'Copier Start Frame' dans CineFlow Studio et colle le prompt juste après tes puces '@' (aucun '@Tag' texte brut à nettoyer !).",
+        "Si un petit détail cloche (une main, un objet, un coin du décor), utilise l'outil Lasso / Édition locale sur l'image au lieu de tout regénérer depuis zéro.",
+        "Si le plan comporte une évolution forte (ex. porte qui s'ouvre, caméra qui monte des bottes au visage, personnage qui sort du cadre), génère aussi la End Frame avec le bouton 'Copier End Frame'."
+      ],
+      "pitfalls_fr": [
+        "Ne colle jamais un '@Nom' en texte brut : Flow ne le détecte pas tant que tu ne tapes pas '@' dans la zone de saisie pour cliquer sur la vignette."
+      ]
+    },
+    {
+      "step_number": 5,
+      "id": "video_generation",
+      "flow_tab": "Vidéos → Ingrédients / Images",
+      "title_fr": "Animer chaque plan en Omni 1.2 Flash (4 s • 360p • 4 crédits)",
+      "goal_fr": "Obtenir 5/5 dès le premier essai (caméra fixe, échelle juste, vrai personnage, zéro hallu) tout en payant 4 crédits par plan.",
+      "actions_fr": [
+        "RÈGLE BINAIRE FLOW : en mode Vidéo → Images (Start/End), Flow N'ATTACHE PAS les personnages @ (ils sont ignorés visuellement). Pour lier la Start Frame ET le Personnage (@Mina), utilise OBLIGATOIREMENT le mode Vidéo → Ingrédients !",
+        "Réglages économiques obligatoires : Omni 1.2 Flash • 360p • 4 s • 16:9 • x1 (= 4 crédits). Valide TOUS tes plans en 360p d'abord, puis ne repasse en 720p qu'une fois la séquence validée.",
+        "Mode Ingrédients (par défaut — 11 plans / 14) : attache via '+' la Start Frame générée en étape 4 + ton Personnage (@Mina) (vérifie que les 2 vignettes apparaissent bien !), ouvre le prompt par 'Starting from the exact composition of @StartFrame...' et insère la puce @Mina.",
+        "Mode Images (Start + End Frame — uniquement pour les gros changements d'axe comme bottes -> visage) : attache Start Frame + End Frame (qui contiennent déjà ton personnage généré par Nano Banana).",
+        "Contrôle visuel en 5 points (0 s, 1 s, 2 s, 3 s, 4 s) : 1) Vrai perso dans l'Historique Flow, 2) Caméra 100 % fixe / zéro hallu murale, 3) Échelle réaliste, 4) Mécanique physique exacte (portes battantes à gonds, pas alternés), 5) Figurants propres."
+      ],
+      "pitfalls_fr": [
+        "Ne laisse JAMAIS Veo 3.1 Fast (20 crédits, 8 s) sélectionné : il coûte 5× plus cher et dérive en dolly-in sur 8 s.",
+        "Anti-blocage modération : donne un prénom neutre à ton personnage (ex. 'Mina', jamais 'Heroine' trop proche de 'heroin') et bannis school, classmate, student, boy, girl, toilet, restroom, violently, slamming, pushes, heavy. (Si un filtre bloque malgré tout, Flow rembourse automatiquement tes crédits.)"
+      ]
+    },
+    {
+      "step_number": 6,
+      "id": "unblock_moderation",
+      "flow_tab": "Dépannage Modération",
+      "title_fr": "Débloquer un prompt refusé par Flow (« contenus nuisibles / mineurs »)",
+      "goal_fr": "Corriger en 30 secondes un faux positif du filtre de sécurité sans perdre de crédits (Flow rembourse automatiquement tout refus).",
+      "actions_fr": [
+        "1. Supprimer tout mot scolaire ou lié à l'âge : remplacer school, academy, classmate, student, boy, girl, teenage par corridor, animated figure, animated passerby, protagonist, young woman.",
+        "2. Vérifier le nom de l'asset @ : renommer le personnage avec un prénom neutre (ex. Mina) — éviter Heroine (souvent confondu avec heroin par le filtre lexical).",
+        "3. Adoucir les verbes d'impact / détresse : remplacer violently, slamming, pushes, heavy, burst, terror, panic, desperately par opens smoothly, swings inward, briskly, comedic surprise, eager.",
+        "4. Remplacer les mots corporels ou sanitaires : remplacer toilet, restroom, bathroom, skirt, waist down, camera rising up her body par blue-tiled cubicle, boots, architectural crane-up from floor to eye-level portrait.",
+        "5. Supprimer les MAJUSCULES et négations agressives : remplacer INWARD / NOT sliding par inward / rather than sliding sideways.",
+        "6. Si un texte 100 % neutre reste bloqué (ex. Plan #03 en Start+End) : c'est l'image Start/End (jupe + contre-plongée) qui déclenche le filtre visuel. Regénère la frame dans Nano Banana 2.1 (0 crédit) en cadrant plus bas (bottes seules) ou plus large, ou teste en mode Ingrédients avec 1 seule frame."
+      ],
+      "pitfalls_fr": [
+        "Ne relance jamais un prompt refusé sans l'avoir modifié : le même texte sur les mêmes images sera refusé à chaque fois.",
+        "Ne garde pas de mots scolaires cachés dans la partie 'Audio:' (ex. 'school hallway chatter' -> 'light corridor murmur')."
+      ]
+    },
+    {
+      "step_number": 7,
+      "id": "editing_continuity",
+      "flow_tab": "Vidéos / Outils",
+      "title_fr": "Retoucher ou prolonger un clip sans tout recommencer (Extend, Jump To, Insert, Remove)",
+      "goal_fr": "Corriger un défaut local ou dépasser la limite de 8 secondes en gardant la continuité physique exacte.",
+      "actions_fr": [
+        "Extend (Prolonger) : sélectionne un clip existant -> clique sur Extend -> décris la suite directe de l'action pour allonger au-delà de 8s sans coupure.",
+        "Jump To : dans la timeline, crée une coupe vers un nouvel axe ou moment tout en conservant la cohérence de la scène.",
+        "Insert (Insérer) : ajoute un nouvel objet ou accessoire (Ingredient) dans un plan déjà généré — Veo 3.1 recalcule automatiquement les ombres et reflets.",
+        "Remove (Supprimer) : cible un élément parasite dans une vidéo existante pour que Flow reconstruise proprement l'arrière-plan."
+      ],
+      "pitfalls_fr": [
+        "N'utilise pas Extend si le plan original ne dure que 1.5s : il vaut mieux générer 4s et couper court dans Scènes !"
+      ]
+    },
+    {
+      "step_number": 8,
+      "id": "scenebuilder_export",
+      "flow_tab": "Scènes",
+      "title_fr": "Assembler au rythme exact & Exporter en 1080p / 4K (Scenebuilder)",
+      "goal_fr": "Recréer le rythme professionnel de la vidéo source (ex. 1.43s/plan) grâce aux coupes dans le mouvement (Trim).",
+      "actions_fr": [
+        "Ouvre l'onglet Scènes (Scenebuilder) et glisse tous tes clips vidéo validés dans l'ordre #01 -> #14.",
+        "Utilise les poignées latérales (Trim) sur chaque clip pour appliquer au dixième de seconde près la fenêtre de coupe indiquée en jaune dans CineFlow Studio (ex. couper de 0.50s à 2.29s pour garder 1.79s dans le mouvement).",
+        "Prévisualise la séquence complète dans Scenebuilder (et compare chaque plan dans le Comparateur Synchronisé de CineFlow Studio !).",
+        "Une fois le montage validé, lance l'Upscale 1080p ou 4K et exporte ton rendu final."
+      ],
+      "pitfalls_fr": [
+        "L'erreur n°1 qui trahit l'IA : laisser les clips entiers de 4s ou 8s bout à bout ! Couper au timing exact de la référence transforme immédiatement le rendu en vrai montage pro."
+      ]
+    }
+  ]
+}

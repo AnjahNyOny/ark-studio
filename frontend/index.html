@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineFlow Studio — Parcours Guidé vers Google Flow</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar (Clean & Focused — Zero Paid API Clutter) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CF</div>
+        <div>
+          <h1>CineFlow Studio</h1>
+          <span class="brand-sub">Parcours Guidé Google Flow</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="new-project-btn">
+        + Nouvelle Vidéo à Copier
+      </button>
+
+      <div class="sidebar-section">
+        <div class="sidebar-header">
+          <span>MES PROJETS</span>
+          <button id="refresh-projects-btn" class="icon-btn" title="Rafraîchir">&#8635;</button>
+        </div>
+        <div id="projects-list" class="projects-list">
+          <div class="empty-hint">Aucune vidéo analysée.</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="nav-btn" id="open-guide-btn">
+          <span class="nav-icon">&#9776;</span> Manuel Complet Flow
+        </button>
+        <button class="nav-btn" id="copy-agy-global-btn" title="Copier une commande pour enrichir le projet gratuitement dans le chat Antigravity">
+          <span class="nav-icon">&#10024;</span> Enrichir via Antigravity
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Guided Workspace -->
+    <main class="workspace">
+      <!-- Persistent 5-Step Guided Progress Bar -->
+      <nav class="workflow-stepper" id="workflow-stepper" aria-label="Étapes de création">
+        <button class="step-pill active" data-step="step-1">
+          <span class="step-num">1</span>
+          <span class="step-txt">
+            <strong>Vidéo Source</strong>
+            <small>Importer &amp; découper</small>
+          </span>
+        </button>
+        <span class="step-arrow">&rarr;</span>
+        <button class="step-pill" data-step="step-2">
+          <span class="step-num">2</span>
+          <span class="step-txt">
+            <strong>Assets &amp; Style</strong>
+            <small>Casting du film</small>
+          </span>
+        </button>
+        <span class="step-arrow">&rarr;</span>
+        <button class="step-pill" data-step="step-3">
+          <span class="step-num">3</span>
+          <span class="step-txt">
+            <strong>Assets dans Flow</strong>
+            <small>Personnages &amp; Décors</small>
+          </span>
+        </button>
+        <span class="step-arrow">&rarr;</span>
+        <button class="step-pill" data-step="step-4">
+          <span class="step-num">4</span>
+          <span class="step-txt">
+            <strong>Tournage Plans</strong>
+            <small id="stepper-shot-progress">Plan par plan</small>
+          </span>
+        </button>
+        <span class="step-arrow">&rarr;</span>
+        <button class="step-pill" data-step="step-5">
+          <span class="step-num">5</span>
+          <span class="step-txt">
+            <strong>Montage &amp; 4K</strong>
+            <small>Onglet Scènes</small>
+          </span>
+        </button>
+      </nav>
+
+      <!-- ================= STEP 1: IMPORT VIDEO ================= -->
+      <section id="step-1" class="step-panel active">
+        <div class="step-instruction-hero">
+          <div class="eyebrow">ÉTAPE 1 SUR 5 &bull; PRÉPARATION</div>
+          <h2>Choisis la vidéo que tu veux copier ou dont tu veux t'inspirer</h2>
+          <p>Dépose un fichier vidéo ou colle un lien YouTube / TikTok / Reels. CineFlow va automatiquement détecter chaque coupe, mesurer le vrai mouvement de caméra (fixe vs travelling) et calculer le rythme exact.</p>
+        </div>
+
+        <div class="import-grid">
+          <div class="card">
+            <h3>Option A — Glisser un fichier vidéo (.mp4, .mov)</h3>
+            <form id="upload-analyze-form">
+              <label class="field-label">Nom du projet (optionnel)</label>
+              <input type="text" id="upload-project-name" class="text-input" placeholder="Ex: Scène Ouverture Lycée" />
+
+              <div id="dropzone" class="dropzone">
+                <input type="file" id="video-file-input" accept="video/*" hidden />
+                <div class="dropzone-title" id="dropzone-label">Glisse ta vidéo ici ou clique pour choisir</div>
+                <div class="dropzone-sub">Découpage automatique plan par plan + flux optique caméra</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">Analyser cette vidéo &rarr;</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Option B — Coller un lien (YouTube, Shorts, TikTok, Reels)</h3>
+            <form id="url-analyze-form">
+              <label class="field-label">Nom du projet (optionnel)</label>
+              <input type="text" id="url-project-name" class="text-input" placeholder="Ex: Référence Pub 20s" />
+
+              <label class="field-label">URL de la vidéo</label>
+              <input type="url" id="video-url-input" class="text-input" placeholder="https://www.youtube.com/watch?v=..." required />
+
+              <div class="info-callout">
+                Téléchargement local en haute qualité via <code>yt-dlp</code> puis découpage plan par plan.
+              </div>
+
+              <button type="submit" class="btn btn-secondary btn-full">Télécharger &amp; Analyser &rarr;</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="analysis-progress" class="progress-banner hidden">
+          <div class="spinner"></div>
+          <div>
+            <strong>Découpage cinématographique en cours...</strong>
+            <p>Détection des coupes, extraction des images clés Start/Mid/End et mesure du flux optique caméra.</p>
+          </div>
+        </div>
+
+        <div id="step1-continue-box" class="next-step-footer hidden">
+          <div>
+            <strong id="step1-active-summary">Projet chargé</strong>
+            <p class="empty-hint">Tu peux continuer directement sur ce projet sans réimporter de vidéo.</p>
+          </div>
+          <button class="btn btn-success btn-lg" data-goto="step-2">
+            Passer à l'Étape 2 : Assets &amp; Style &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= STEP 2: ASSETS & STYLE CASTING ================= -->
+      <section id="step-2" class="step-panel">
+        <div class="step-instruction-hero">
+          <div class="eyebrow">ÉTAPE 2 SUR 5 &bull; CASTING DU FILM</div>
+          <h2>Sélectionne tes personnages, décors et style visuel</h2>
+          <p>Clique sur les assets que tu veux utiliser dans ce projet (jusqu'à 3 par défaut) puis choisis ton <strong>Style Lock</strong>. Si tu veux créer un nouveau personnage ou décor, ajoute-le dans le formulaire à droite.</p>
+        </div>
+
+        <div class="card casting-focus-card" style="margin-bottom:20px;">
+          <div class="casting-grid-2">
+            <div>
+              <h3 style="margin-bottom:6px;">1. Assets actifs sur ce projet</h3>
+              <p class="empty-hint" style="margin-bottom:10px;">Clique pour activer/désactiver les assets qui apparaîtront dans tes instructions <code>@</code> de Flow.</p>
+              <div id="casting-assets-pills" class="asset-selector-pills"></div>
+            </div>
+            <div>
+              <h3 style="margin-bottom:6px;">2. Style visuel global (Style Lock)</h3>
+              <p class="empty-hint" style="margin-bottom:10px;">Garde exactement le même rendu entre tous tes plans (animation 3D, pellicule 35mm, pub nette...).</p>
+              <div class="style-lock-row">
+                <select id="style-lock-select" class="select-input"></select>
+                <button id="apply-casting-btn" class="btn btn-secondary">Appliquer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="assets-layout">
+          <div class="assets-gallery-wrap">
+            <div class="section-subhead">
+              <h3>Ma Bibliothèque d'Assets</h3>
+              <span class="empty-hint">Utilise les boutons 360° sur un personnage pour créer ses vues Portrait &amp; Dos dans Flow.</span>
+            </div>
+            <div id="assets-grid" class="assets-grid"></div>
+          </div>
+
+          <div class="card asset-form-card">
+            <h3 id="asset-form-title">+ Créer / Modifier un Asset</h3>
+            <form id="asset-form">
+              <input type="hidden" id="asset-id" />
+
+              <label class="field-label">Nom de l'asset</label>
+              <input type="text" id="asset-name" class="text-input" placeholder="Ex: Maya, Couloir Lycée, Bracelet" required />
+
+              <div class="row-2">
+                <div>
+                  <label class="field-label">Type</label>
+                  <select id="asset-category" class="select-input">
+                    <option value="character">Personnage</option>
+                    <option value="location">Décor / Scène</option>
+                    <option value="prop">Accessoire / Objet</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Nom court (dans Flow)</label>
+                  <input type="text" id="asset-tag" class="text-input" placeholder="@Maya" />
+                </div>
+              </div>
+
+              <label class="field-label">Description physique (utilisée uniquement pour créer l'image maître)</label>
+              <textarea id="asset-dna" class="textarea-input" rows="3" placeholder="Ex: stylized 3D animated teenage girl with..." required></textarea>
+
+              <label class="field-label">Image de référence (optionnel)</label>
+              <input type="file" id="asset-image" accept="image/*" class="file-input" />
+
+              <label class="field-label">Note rapide (optionnel)</label>
+              <input type="text" id="asset-notes" class="text-input" placeholder="Tenue principale" />
+
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                <button type="button" id="asset-reset-btn" class="btn btn-ghost">Effacer</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="next-step-footer">
+          <button class="btn btn-ghost" data-goto="step-1">&larr; Étape 1</button>
+          <button class="btn btn-success btn-lg" id="step2-next-btn">
+            ✓ Casting prêt &rarr; Étape 3 : Créer les Assets dans Google Flow
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= STEP 3: CREATE MASTER ASSETS IN GOOGLE FLOW ================= -->
+      <section id="step-3" class="step-panel">
+        <div class="step-instruction-hero">
+          <div class="eyebrow">ÉTAPE 3 SUR 5 &bull; GOOGLE FLOW (BIBLIOTHÈQUE &rarr; PERSONNAGES &amp; IMAGES)</div>
+          <h2>Crée tes Assets Maîtres dans Google Flow avant les plans</h2>
+          <p>Fais cette préparation <strong>une seule fois</strong> dans <a href="https://flow.google.com" target="_blank" style="color:#93c5fd;">flow.google.com</a> : une fois enregistrés, tu les appelleras simplement avec <code>@</code> pour garder 100 % de cohérence sur tous les plans.</p>
+        </div>
+
+        <div class="flow-context-banner card" style="margin-bottom:20px;">
+          <div class="eyebrow">MODE D'EMPLOI VALIDÉ DANS FLOW.GOOGLE.COM (0 CRÉDIT SUR LES IMAGES)</div>
+          <div class="flow-mini-steps">
+            <div class="mini-step"><strong>1. Collection</strong> : Clique sur <code>+</code> dans <strong>Bibliothèque</strong> pour créer un dossier propre. Règle <strong>Image &rarr; Nano Banana 2.1</strong>, ratio <strong>16:9</strong>, <strong>x1</strong> (<strong>0 crédit</strong> sur forfait PRO).</div>
+            <div class="mini-step"><strong>2. Personnage (prénom neutre !)</strong> : Génère le héros plein-pied sur fond gris neutre &rarr; enregistre-le dans <strong>Personnages</strong> avec un <strong>prénom neutre</strong> (ex. <code>Mina</code> — évite <code>Heroine</code> qui peut déclencher le filtre Flow).</div>
+            <div class="mini-step"><strong>3. Décors &amp; Objets</strong> : Génère chaque décor <em>vide</em> et objet clé dans <strong>Images</strong> (même style), puis coche chaque carte ci-dessous dès que c'est prêt !</div>
+          </div>
+        </div>
+
+        <div id="step3-masters-container" class="masters-checklist-grid"></div>
+
+        <div class="next-step-footer">
+          <button class="btn btn-ghost" data-goto="step-2">&larr; Étape 2</button>
+          <div class="next-step-right">
+            <span id="step3-check-counter" class="empty-hint">0 / 0 créés dans Flow</span>
+            <button class="btn btn-success btn-lg" data-goto="step-4">
+              ✓ Mes Assets sont prêts dans Flow &rarr; Étape 4 : Tournage Plan par Plan
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STEP 4: GUIDED SHOT-BY-SHOT PRODUCTION ================= -->
+      <section id="step-4" class="step-panel">
+        <div id="studio-empty" class="empty-studio-state">
+          <h3>Aucun projet sélectionné</h3>
+          <p>Commence par importer une vidéo à l'<strong>Étape 1</strong> ou clique sur un projet à gauche.</p>
+        </div>
+
+        <div id="studio-content" class="hidden">
+          <!-- Compact Rhythm & Navigation Bar -->
+          <div class="card shot-nav-header">
+            <div class="shot-nav-top">
+              <div>
+                <div class="eyebrow" id="proj-meta-line">FORMAT 16:9 &bull; 24 FPS</div>
+                <h2 id="proj-title" style="font-size:20px;margin:2px 0;">Projet</h2>
+                <p id="proj-director-notes" class="director-notes" style="margin-top:2px;"></p>
+              </div>
+              <div class="hero-actions">
+                <button id="view-contact-sheet-btn" class="btn btn-ghost btn-sm">Planche-Contact</button>
+                <div class="view-mode-toggle">
+                  <button class="btn btn-sm active" id="mode-focus-btn">Mode Focus (1 plan)</button>
+                  <button class="btn btn-sm" id="mode-all-btn">Tous les plans</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-label">
+              PROGRESSION DES PLANS (Clique sur un plan pour y aller &bull; <span style="color:#10b981;">Vert = Validé</span> &bull; <span style="color:#5b7cfa;">Bleu = En cours</span>)
+            </div>
+            <div id="rhythm-timeline" class="rhythm-timeline"></div>
+          </div>
+
+          <!-- Validated Omni 1.2 Flash 4-Credit Playbook Banner -->
+          <div class="flow-context-banner card" style="margin-bottom:16px;">
+            <div class="eyebrow">RECETTE GAGNANTE GOOGLE FLOW (TESTÉE 5/5 &bull; 4 CRÉDITS / PLAN)</div>
+            <div class="flow-mini-steps">
+              <div class="mini-step"><strong>1. Images (0 crédit)</strong> : Génère chaque Start Frame dans <strong>Nano Banana 2.1</strong> (<code>16:9</code>, <code>x1</code>) avec <code>@Mina</code> + <code>@Décor</code>. <strong>Vérifie l'image avant d'animer</strong> !</div>
+              <div class="mini-step"><strong>2. Vidéo &rarr; Ingrédients (4 crédits)</strong> : Choisis <strong>Omni 1.2 Flash &bull; 360p &bull; 4 s &bull; 16:9 &bull; x1</strong>. En mode <strong>Ingrédients</strong>, attache <code>Start Frame</code> + <code>@Perso</code> ensemble (en mode <em>Images</em>, Flow ignore <code>@Perso</code> !).</div>
+              <div class="mini-step"><strong>3. Valider en 360p d'abord</strong> : Vérifie 5 points (<code>0s&rarr;4s</code>) : <em>vrai perso dans l'Historique, caméra fixe, échelle, mécanique physique, figurants</em>. Passe en <strong>720p</strong> uniquement quand tous tes plans sont validés !</div>
+            </div>
+
+            <details style="margin-top:12px;border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">
+              <summary style="cursor:pointer;font-weight:600;font-size:13px;color:#fbbf24;">
+                &#9888;&#65039; Un prompt est refusé par Flow (« contenus nuisibles / mineurs ») ? Clique ici pour le débloquer en 30 secondes
+              </summary>
+              <div style="margin-top:10px;font-size:12.5px;line-height:1.55;color:#cbd5e1;">
+                <p style="margin:0 0 8px;"><strong>Réflexe n°0 :</strong> Flow <strong>rembourse automatiquement</strong> les crédits d'un refus (0 crédit perdu), mais <strong>ne relance jamais le même texte</strong>. Applique ces 5 remplacements dans l'ordre :</p>
+                <ol style="margin:0;padding-left:18px;display:grid;gap:5px;">
+                  <li><strong>Supprime tout mot scolaire / âge</strong> : remplace <code>school</code>, <code>academy</code>, <code>classmate</code>, <code>student</code>, <code>boy</code>, <code>girl</code>, <code>teenage</code> par <code>corridor</code>, <code>animated figure</code>, <code>animated passerby</code>, <code>protagonist</code>, <code>young woman</code>.</li>
+                  <li><strong>Vérifie le nom du personnage <code>@</code></strong> : utilise un prénom neutre (ex. <code>Mina</code>) — évite <code>Heroine</code> (confondu avec <em>heroin</em>).</li>
+                  <li><strong>Adoucis les verbes de choc / peur</strong> : remplace <code>violently</code>, <code>slamming</code>, <code>pushes</code>, <code>heavy</code>, <code>burst</code>, <code>terror</code>, <code>panic</code> par <code>opens smoothly</code>, <code>swings inward</code>, <code>briskly</code>, <code>comedic surprise</code>.</li>
+                  <li><strong>Supprime les mots anatomiques / toilettes</strong> : remplace <code>toilet</code>, <code>restroom</code>, <code>skirt</code>, <code>waist down</code>, <code>moving up her body</code> par <code>blue-tiled cubicle</code>, <code>boots</code>, <code>architectural crane-up from floor to eye-level portrait</code>.</li>
+                  <li><strong>Enlève les MAJUSCULES &amp; négations sèches</strong> : remplace <code>INWARD</code> / <code>NOT sliding</code> par <code>inward</code> / <code>rather than sliding sideways</code>.</li>
+                </ol>
+                <p style="margin:8px 0 0;color:#94a3b8;"><strong>Si ça bloque encore avec un texte 100 % neutre :</strong> le filtre réagit probablement à la <em>Start/End Frame</em> (ex. cadrage taille/jupe en contre-plongée). Regénère la frame dans <code>Nano Banana 2.1</code> (0 crédit) en cadrant plus bas (bottes seules) ou plus large, puis relance en <code>Omni 1.2 Flash</code>.</p>
+              </div>
+            </details>
+          </div>
+
+          <!-- Active Shot(s) Container -->
+          <div id="shots-container" class="shots-container"></div>
+
+          <div class="next-step-footer" style="margin-top:22px;">
+            <button class="btn btn-ghost" data-goto="step-3">&larr; Étape 3 : Assets Maîtres</button>
+            <div class="next-step-right">
+              <span id="step4-done-summary" class="empty-hint">0 / 0 plans validés</span>
+              <button class="btn btn-success btn-lg" data-goto="step-5">
+                ✓ Passer à l'Étape 5 : Montage &amp; Export 4K (Scènes) &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STEP 5: SCENEBUILDER ASSEMBLY & 4K EXPORT ================= -->
+      <section id="step-5" class="step-panel">
+        <div class="step-instruction-hero">
+          <div class="eyebrow">ÉTAPE 5 SUR 5 &bull; ONGLET SCÈNES (SCENEBUILDER) &amp; EXPORT 4K</div>
+          <h2>Assemble tes clips au rythme exact pour un vrai rendu cinéma</h2>
+          <p><strong>Le secret final :</strong> ne laisse jamais les clips entiers de 4s ou 8s bout à bout ! Ouvre l'onglet <strong>Scènes</strong> dans Google Flow, glisse tes clips dans l'ordre, et applique exactement les coupes <strong>Trim</strong> ci-dessous avant d'exporter en <strong>1080p / 4K</strong>.</p>
+        </div>
+
+        <div class="flow-context-banner card" style="margin-bottom:20px;">
+          <div class="eyebrow">3 ACTIONS FINALES DANS L'ONGLET SCÈNES DE FLOW</div>
+          <div class="flow-mini-steps">
+            <div class="mini-step"><strong>1. Ordre</strong> : Glisse tes clips vidéo validés de <code>#01</code> à la fin sur la timeline <strong>Scènes (Scenebuilder)</strong>.</div>
+            <div class="mini-step"><strong>2. Coupes (Trim)</strong> : Utilise les poignées latérales sur chaque clip pour couper exactement aux secondes indiquées ci-dessous (coche chaque ligne faite).</div>
+            <div class="mini-step"><strong>3. Upscale &amp; Export</strong> : Prévisualise le rythme complet, ajoute ta musique/mix si besoin, puis lance <strong>Upscale 1080p / 4K</strong> et télécharge ton film !</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-subhead" style="margin-bottom:14px;">
+            <h3>Feuille de Montage (Edit Decision List — Rythme Exact)</h3>
+            <span id="edl-summary-badge" class="shot-dur-pill">0 plans</span>
+          </div>
+          <div id="edl-table-container" class="edl-list"></div>
+        </div>
+
+        <div class="next-step-footer">
+          <button class="btn btn-ghost" data-goto="step-4">&larr; Retour au Tournage Plans</button>
+          <button class="btn btn-primary btn-lg" id="finish-celebrate-btn">
+            &#127916; Projet Terminé !
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= REFERENCE: OFFICIAL FLOW GUIDE ================= -->
+      <section id="step-guide" class="step-panel">
+        <div class="step-instruction-hero">
+          <div class="eyebrow">DOCUMENTATION COMPLÈTE &bull; FLOW.GOOGLE.COM (2026)</div>
+          <h2 id="guide-title">Manuel Complet Google Flow</h2>
+          <p id="guide-subtitle">Toutes les fonctionnalités de Google Flow (Nano Banana 2.1, Veo 3.1, Omni Flash, Camera Controls, Extend, Jump To, Insert, Remove, Scenebuilder).</p>
+        </div>
+
+        <div id="guide-stages-container" class="guide-stages-container"></div>
+
+        <div class="guide-bottom-grid">
+          <div class="card">
+            <h3>Comparatif des Modèles (Économie de Crédits)</h3>
+            <div id="guide-models-table" class="guide-table-wrap"></div>
+          </div>
+          <div class="card">
+            <h3>Référence des Camera Controls</h3>
+            <div id="guide-cameras-list" class="guide-cameras-list"></div>
+          </div>
+        </div>
+
+        <div class="next-step-footer">
+          <button class="btn btn-primary" data-goto="step-4">&larr; Retour à mon Projet</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Contact Sheet Modal -->
+  <div id="contact-modal" class="modal hidden">
+    <div class="modal-backdrop" id="contact-modal-close"></div>
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Planche-Contact Storyboard</h3>
+        <button class="btn btn-ghost" id="close-modal-btn">Fermer</button>
+      </div>
+      <div class="modal-body">
+        <img id="contact-sheet-img" src="" alt="Storyboard Contact Sheet" />
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">Copié !</div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
